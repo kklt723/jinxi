@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>给张慧莹的生日惊喜</title>
+    <style>
+        /* === 1. 全屏音乐启动界面 === */
+        #musicStarter {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            z-index: 100000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        /* 星空背景动画 */
+        #musicStarter::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            box-shadow:
+                100px 200px white, 200px 150px white, 300px 250px white,
+                400px 100px white, 500px 200px white, 600px 150px white,
+                700px 250px white, 800px 100px white, 900px 200px white,
+                100px 400px white, 200px 450px white, 300px 350px white,
+                400px 500px white, 500px 400px white, 600px 450px white,
+                700px 350px white, 800px 500px white, 900px 400px white,
+                150px 100px white, 250px 50px white, 350px 150px white,
+                450px 50px white, 550px 100px white, 650px 50px white,
+                750px 150px white, 850px 100px white, 950px 50px white,
+                50px 300px white, 150px 250px white, 250px 350px white,
+                350px 300px white, 450px 250px white, 550px 350px white,
+                650px 300px white, 750px 250px white, 850px 350px white,
+                950px 300px white, 100px 500px white, 200px 550px white,
+                300px 450px white, 400px 550px white, 500px 450px white,
+                600px 550px white, 700px 450px white, 800px 550px white,
+                900px 450px white
+            );
+            animation: twinkle 3s infinite alternate;
+            opacity: 0.6;
+        }
+        #musicStarter::after {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: white;
+            box-shadow:
+                120px 180px white, 220px 130px white, 320px 230px white,
+                420px 80px white, 520px 180px white, 620px 130px white,
+                720px 230px white, 820px 80px white, 920px 180px white,
+                120px 380px white, 220px 430px white, 320px 330px white,
+                420px 480px white, 520px 380px white, 620px 430px white,
+                720px 330px white, 820px 480px white, 920px 380px white
+            );
+            animation: twinkle 4s infinite alternate-reverse;
+            opacity: 0.4;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: translateY(0); }
+            100% { opacity: 0.8; transform: translateY(-5px); }
+        }
+
+        .heart-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+            z-index: 1;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        #musicStarter h2 {
+            font-size: 32px;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            z-index: 1;
+        }
+        #musicStarter p {
+            font-size: 18px;
+            color: #ffe0e9;
+            margin-bottom: 40px;
+            max-width: 80%;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        #startButton {
+            padding: 18px 60px;
+            font-size: 24px;
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.5);
+            transition: all 0.3s;
+            z-index: 1;
+            position: relative;
+        }
+        #startButton:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 30px rgba(255, 107, 107, 0.7);
+        }
+
+        /* === 2. 统一的弹窗样式 === */
+        .tip-window {
+            position: absolute;
+            width: 400px;
+            height: 120px;
+            border: 3px solid white;
+            border-radius: 8px;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            z-index: 9999;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffd6e7, #ff9eb5) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .tip-content {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 28px;
+            text-align: center;
+            line-height: 120px;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* 弹窗出现动画（保持不变） */
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5) rotate(-5deg);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.05) rotate(2deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* 中心弹窗样式（保持不变） */
+        .center-heart-window {
+            position: absolute;
+            width: 500px;
+            height: 140px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #ff4757, #ff6b6b);
+            border: 5px solid #fff;
+            box-shadow: 0 0 40px rgba(255, 107, 107, 1), 0 15px 50px rgba(0, 0, 0, 0.4);
+            z-index: 10001;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: centerPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        .center-heart-window .tip-content {
+            font-size: 48px;
+            color: white;
+            line-height: 140px;
+            font-weight: 900;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes centerPop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.1) rotate(5deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* === 3. 音乐控制按钮 === */
+        .music-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9998;
+            background-color: rgba(255, 107, 107, 0.9);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+        .music-control:hover {
+            background-color: #ff4757;
+            transform: scale(1.1);
+        }
+        .music-icon {
+            font-size: 30px;
+            color: white;
+        }
+
+        /* === 4. 页面基础样式（星空背景） === */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            position: relative;
+        }
+
+        /* 页面内的星空闪烁层 */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                radial-gradient(1px 1px at 100px 200px, white, transparent),
+                radial-gradient(1px 1px at 200px 150px, white, transparent),
+                radial-gradient(1px 1px at 300px 250px, white, transparent),
+                radial-gradient(1px 1px at 400px 100px, white, transparent),
+                radial-gradient(1px 1px at 500px 200px, white, transparent),
+                radial-gradient(1px 1px at 600px 150px, white, transparent),
+                radial-gradient(1px 1px at 700px 250px, white, transparent),
+                radial-gradient(1px 1px at 800px 100px, white, transparent),
+                radial-gradient(1px 1px at 900px 200px, white, transparent),
+                radial-gradient(2px 2px at 150px 400px, white, transparent),
+                radial-gradient(2px 2px at 250px 450px, white, transparent),
+                radial-gradient(2px 2px at 350px 350px, white, transparent),
+                radial-gradient(2px 2px at 450px 500px, white, transparent),
+                radial-gradient(2px 2px at 550px 400px, white, transparent),
+                radial-gradient(2px 2px at 650px 450px, white, transparent),
+                radial-gradient(2px 2px at 750px 350px, white, transparent),
+                radial-gradient(2px 2px at 850px 500px, white, transparent),
+                radial-gradient(2px 2px at 950px 400px, white, transparent);
+            animation: twinkle 3s infinite alternate;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                radial-gradient(1px 1px at 120px 180px, white, transparent),
+                radial-gradient(1px 1px at 220px 130px, white, transparent),
+                radial-gradient(1px 1px at 320px 230px, white, transparent),
+                radial-gradient(1px 1px at 420px 80px, white, transparent),
+                radial-gradient(1px 1px at 520px 180px, white, transparent),
+                radial-gradient(1px 1px at 620px 130px, white, transparent),
+                radial-gradient(1px 1px at 720px 230px, white, transparent),
+                radial-gradient(1px 1px at 820px 80px, white, transparent),
+                radial-gradient(1px 1px at 920px 180px, white, transparent),
+                radial-gradient(1px 1px at 120px 380px, white, transparent),
+                radial-gradient(1px 1px at 220px 430px, white, transparent),
+                radial-gradient(1px 1px at 320px 330px, white, transparent),
+                radial-gradient(1px 1px at 420px 480px, white, transparent),
+                radial-gradient(1px 1px at 520px 380px, white, transparent),
+                radial-gradient(1px 1px at 620px 430px, white, transparent),
+                radial-gradient(1px 1px at 720px 330px, white, transparent),
+                radial-gradient(1px 1px at 820px 480px, white, transparent),
+                radial-gradient(1px 1px at 920px 380px, white, transparent);
+            animation: twinkle 4s infinite alternate-reverse;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. 音乐启动界面（星空背景） -->
+    <div id="musicStarter">
+        <div class="heart-emoji">❤️</div>
+        <h2>你愿意打开这个惊喜吗</h2>
+        <p>你当然愿意<br>点击下方按钮 ✨</p>
+        <button id="startButton">🎵 启动！！！ 🎂</button>
+    </div>
+
+    <!-- 2. 音乐控制按钮 -->
+    <div class="music-control" id="musicBtn">
+        <div class="music-icon">⏸️</div>
+    </div>
+
+    <!-- 3. 音频元素 -->
+    <audio id="backgroundMusic" loop>
+        <source src="当你.MP3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+
+    <script>
+        // ====== 核心：强制通过点击启动 ======
+        const startButton = document.getElementById('startButton');
+        const musicStarter = document.getElementById('musicStarter');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicBtn = document.getElementById('musicBtn');
+
+        // 点击启动按钮
+        startButton.addEventListener('click', function() {
+            backgroundMusic.play().then(() => {
+                console.log("音乐开始播放 - 用户点击触发");
+                isMusicPlaying = true;
+            }).catch(error => {
+                console.error("音乐播放失败:", error);
+                alert("请点击页面任意位置以播放音乐");
+            });
+
+            musicStarter.style.display = 'none';
+            musicBtn.style.display = 'flex';
+            startBirthdaySurprise();
+        });
+
+        // ====== 弹窗祝福程序 ======
+        function startBirthdaySurprise() {
+            const tips = [
+                '张慧莹', '生日快乐', '多喝水哦~','保持开心呢','每天都要元气满满',
+                '记得吃水果','保持好心情','好好爱自己','我想你了','期待见面',
+                '梦想成真','顺顺利利','大大方方','天冷多加衣','按时吃饭',
+                '升本成功','烦恼消失','乐乐呵呵的','多喝热水','冬至快乐',
+                '不许失约','不许熬夜'
+            ];
+
+            const windowCount = 80;
+            const interval = 150;
+
+            // 存储所有弹窗的数组
+            const allWindows = [];
+
+            function showWarnTip() {
+                const tipWindow = document.createElement('div');
+                tipWindow.className = 'tip-window';
+
+                const screenWidth = window.innerWidth;
+                const screenHeight = window.innerHeight;
+                const windowWidth = 400;
+                const windowHeight = 120;
+
+                const randomX = Math.floor(Math.random() * (screenWidth - windowWidth));
+                const randomY = Math.floor(Math.random() * (screenHeight - windowHeight));
+                tipWindow.style.left = `${randomX}px`;
+                tipWindow.style.top = `${randomY}px`;
+                tipWindow.style.background = 'linear-gradient(135deg, #ffd6e7, #ff9eb5)';
+
+                const tipText = document.createElement('p');
+                tipText.className = 'tip-content';
+                tipText.textContent = tips[Math.floor(Math.random() * tips.length)];
+
+                tipWindow.appendChild(tipText);
+                document.body.appendChild(tipWindow);
+
+                // 存储弹窗信息
+                allWindows.push({
+                    element: tipWindow,
+                    originalX: randomX,
+                    originalY: randomY,
+                    width: windowWidth,
+                    height: windowHeight
+                });
+            }
+
+            // 弹出所有小弹窗（保留在屏幕上）
+            for (let i = 0; i < windowCount; i++) {
+                setTimeout(() => showWarnTip(), i * interval);
+            }
+
+            // 所有弹窗弹完后，立即开始爱心组合（等待时间缩短到300ms）
+            const heartStartTime = windowCount * interval + 300; // 2000 → 300
+            setTimeout(() => {
+                createHeartFromWindows(allWindows);
+            }, heartStartTime);
+        }
+
+        // ====== 爱心组合动画（保持0.6秒） ======
+        function createHeartFromWindows(windows) {
+            if (!windows || windows.length === 0) return;
+
+            // 计算爱心坐标（超大爱心）
+            const heartPoints = calculateHeartPoints(windows.length, 1.8);
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            // 1. 移动所有小弹窗到爱心轮廓（0.6秒）
+            windows.forEach((win, index) => {
+                const targetPoint = heartPoints[index];
+                if (!targetPoint) return;
+
+                const element = win.element;
+
+                // 目标位置：爱心坐标减去弹窗自身宽高的一半
+                const targetX = targetPoint.x - (win.width / 2);
+                const targetY = targetPoint.y - (win.height / 2);
+
+                // 保持0.6秒极速移动
+                element.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                element.style.left = `${targetX}px`;
+                element.style.top = `${targetY}px`;
+                element.style.transform = 'scale(0.6)';
+            });
+
+            // 2. 爱心轮廓形成后，弹出中心弹窗（0.6秒后）
+            setTimeout(() => {
+                const centerWindow = document.createElement('div');
+                centerWindow.className = 'center-heart-window';
+                centerWindow.style.left = `${centerX - 250}px`;
+                centerWindow.style.top = `${centerY - 70}px`;
+
+                const content = document.createElement('p');
+                content.className = 'tip-content';
+                content.textContent = '生日快乐！张慧莹';
+                centerWindow.appendChild(content);
+
+                document.body.appendChild(centerWindow);
+            }, 600);
+        }
+
+        // ====== 计算爱心坐标点 ======
+        function calculateHeartPoints(count, scale) {
+            const points = [];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < count; i++) {
+                const t = (Math.PI * 2 * i) / count;
+                // 爱心参数方程
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+
+                // 以屏幕中心为基准
+                points.push({
+                    x: centerX + x * scale * 18,
+                    y: centerY - y * scale * 18
+                });
+            }
+            return points;
+        }
+
+        // ====== 音乐控制按钮逻辑 ======
+        let isMusicPlaying = false;
+        musicBtn.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                backgroundMusic.pause();
+                musicBtn.innerHTML = '<div class="music-icon">▶️</div>';
+                isMusicPlaying = false;
+            } else {
+                backgroundMusic.play();
+                musicBtn.innerHTML = '<div class="music-icon">⏸️</div>';
+                isMusicPlaying = true;
+            }
+        });
+
+        // ====== 备选方案：如果用户点击了页面但没点按钮 ======
+        document.body.addEventListener('click', function() {
+            if (musicStarter.style.display !== 'none' && backgroundMusic.paused) {
+                startButton.style.animation = 'shake 0.5s';
+                setTimeout(() => { startButton.style.animation = ''; }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
